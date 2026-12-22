@@ -1,0 +1,74 @@
+# Build log
+
+## December 21, 2026 — Frontend foundation
+
+### Reference and scope
+
+Read all 12 pages of `Team13_Full_Project_Proposal (2).pdf`, dated December 17,
+2026, before implementation. The proposal is the requirements reference; the
+older [project plan](../doc/PROJECT_PLAN.md) is a draft and includes superseded
+technology options. The PDF was supplied outside the repository and is not
+checked in. Future contributors will need a copy for its full acceptance tests.
+
+This milestone follows the requested React + TypeScript + Vite stack. Keep the
+app simple and build it gradually. No push or deployment was performed.
+
+### Completed and working
+
+- Added the frontend in `frontend/`, with a dependency lockfile and strict
+  TypeScript checks. Existing planning material was preserved.
+- Added a responsive home page with Host Game and Join Game links, planned game
+  modes, and a CSS card/table illustration.
+- Added hash navigation (`#home`, `#host`, `#join`) with browser Back/Forward and
+  direct-link support, without a routing library.
+- Added a host preview for a player name and 2–4 players, including the host.
+- Added a join preview for a player name and a game code. Code length/format is
+  not a server contract yet; the preview only requires a nonblank value.
+- Added clear preview labels, basic input validation, keyboard focus handling,
+  a skip link, and status messages for screen readers.
+
+### What is still a preview
+
+Host and join forms only show local preview feedback. They do not create or join
+sessions, issue codes, connect players, or control a dealer. Inputs live in React
+memory and reset on leaving the screen or refreshing. There is no localStorage
+use. Roadmap descriptions are future behavior, not implemented features.
+
+Blackjack, Crazy Eights, custom dealing logic, seat calibration, game dashboards,
+scoring, history, authentication, backend, WebSockets, SQLite, and ESP32
+integration are not implemented.
+
+### Decisions to carry forward
+
+- The eventual Node.js + TypeScript server runs locally on a laptop and owns
+  shared game state. WebSockets deliver multiplayer updates; SQLite stores game
+  data and group history. localStorage is only for individual preferences.
+- The proposal specifies private player views. The future server must filter
+  hidden hands rather than sending every hand to every browser.
+- Players manually shuffle and enter card identities. Camera recognition and
+  automatic shuffling are outside the initial scope.
+- Future dealing must distinguish requested commands from confirmed exits,
+  suppress duplicates, and pause safely on faults or disconnections.
+- Backend and hardware code can be added alongside `frontend/` later. Avoid
+  inventing that architecture in this first frontend milestone.
+
+### Validation
+
+- `npm run build` passed, including `npm run check` (TypeScript).
+- `git diff --check` passed.
+- Local Vite page returned HTTP 200.
+- Automated checks in installed Microsoft Edge passed: required/nonblank fields,
+  supported player counts, preview feedback, stale feedback clearing, field
+  resets, direct links, refresh, Back/Forward, heading focus, and skip navigation.
+- Checked all three screens for horizontal overflow at 320, 390, 768, and 1440
+  CSS pixels. Reviewed desktop home and mobile home/host screenshots.
+- No browser console errors, app API requests, or localStorage writes occurred.
+  Vite's development live-reload connection is tooling, not game multiplayer.
+- Browser tooling/screenshots are temporary ignored files in `.tmp-tools/`, not
+  app dependencies or a committed test suite. Real phones and other browser
+  engines have not yet been tested.
+
+### One small next step
+
+Add a clearly labeled, frontend-only lobby preview showing 2–4 empty seats. Keep
+it disconnected until a real session API is designed.
