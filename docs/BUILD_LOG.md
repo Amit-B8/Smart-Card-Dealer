@@ -1,5 +1,25 @@
 # Build log
 
+## December 21, 2026 — UI polish
+
+- Created `feature/ui-polish` from `main` at `76e3a72`, after fetching and
+  confirming that local and remote main matched.
+- Removed the team subtitle from the header and the large preview banner.
+  Project and team information remains in the repository documentation.
+- Kept a short, subtle preview notice on Host and Join. Multiplayer and the
+  physical dealer remain disconnected; the form logic and feedback are unchanged.
+- Refined the palette with forest green, emerald, warm gold, cream, and dark
+  text. Updated button hover/focus styles, theme color, and favicon colors.
+- Tightened homepage typography and spacing while retaining the existing
+  components, layout, card graphic, responsive stacking, and 48px controls.
+- Production build and TypeScript checks passed under Node 22.23.4. Existing
+  temporary Edge checks passed for navigation, Back/Forward, direct links,
+  refreshes, validation, preview messages, resets, skip navigation, and focus.
+  Checked all screens at 320, 390, 640, 641, 768, 900, and 1440 CSS pixels and
+  reviewed desktop and mobile screenshots. Form border contrast remains above
+  3:1; no browser errors, app API requests, or localStorage writes occurred.
+- No new features, dependencies, or animations. No push, merge, or deployment.
+
 ## December 21, 2026 — Frontend hosting audit
 
 - Audited the existing screens and structure on the clean `main` branch. Kept
