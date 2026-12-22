@@ -23,7 +23,7 @@ export default function SessionPreview({ mode }: { mode: 'host' | 'join' }) {
           <p className="eyebrow">{hosting ? 'MAKE ROOM FOR CARD NIGHT' : 'THERE’S A SEAT FOR YOU'}</p>
           <h1 id="setup-title" tabIndex={-1}>{hosting ? 'Your table starts here.' : 'Join the table.'}</h1>
           <p>{hosting ? 'Try the first part of setting up a table. You’ll eventually choose a game and invite your players here.' : 'Try entering your player details. Once multiplayer is added, your host will share a code to connect you to their table.'}</p>
-          <aside className="setup-note"><h2>Just a preview for now</h2><p>These details stay in this screen’s memory and reset when you leave or refresh. No server requests are sent, and no game or hardware actions take place.</p></aside>
+          <aside className="setup-note"><p>Preview only. Multiplayer and the dealer aren’t connected yet. Details reset when you leave or refresh.</p></aside>
         </div>
         <form className="setup-form" onSubmit={preview} onChange={() => setMessage('')}>
           <h2>{hosting ? 'Host Game' : 'Join Game'}</h2>

@@ -27,7 +27,7 @@ export default function App() {
       <header className="site-header shell">
         <a className="brand" href="#home" aria-label="Smart Card Dealer home">
           <span className="brand-mark" aria-hidden="true">♣</span>
-          <span>Smart Card Dealer<span className="brand-caption">SEÑOR DESIGN · TEAM 13</span></span>
+          <span>Smart Card Dealer</span>
         </a>
         <nav aria-label="Main navigation">
           <a href="#home" aria-current={page === 'home' ? 'page' : undefined}>Home</a>
@@ -36,10 +36,6 @@ export default function App() {
         </nav>
       </header>
       <main id="main" className="shell" ref={content} tabIndex={-1}>
-        <div className="preview-banner">
-          <span className="badge">Frontend preview</span>
-          <span>Explore the setup. Multiplayer and the physical dealer are not connected yet.</span>
-        </div>
         {page === 'home' ? <Home /> : <SessionPreview key={page} mode={page} />}
       </main>
       <footer className="site-footer shell">
