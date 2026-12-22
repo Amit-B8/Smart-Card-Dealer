@@ -1,5 +1,30 @@
 # Build log
 
+## December 21, 2026 — Frontend hosting audit
+
+- Audited the existing screens and structure on the clean `main` branch. Kept
+  the UI and demo scope; no unused imports or debugging logs needed removal.
+- Fixed two contrast issues: form borders now exceed 3:1 against white (3.06:1,
+  previously 2.69:1), and the Host card uses a gold keyboard focus outline that
+  contrasts with its green background.
+- Pinned Node 22.23.4 in `frontend/.node-version`. Cloudflare Pages does not
+  select Node from `package.json`'s `engines` field. Documented Pages settings in
+  the README: root `frontend`, build `npm run build`, output `dist`.
+- A clean `npm ci` and `npm run build` passed using Node 22.23.4. npm reported
+  zero vulnerabilities. The dependency lockfile did not change.
+- Checked the production build with local Vite preview and installed Microsoft
+  Edge: Home/Host/Join, direct links, refresh on all three screens, Back/Forward,
+  input validation, preview feedback, resets, focus, and skip navigation passed.
+  All screens fit 320, 390, 768, and 1440 CSS pixel widths. Reviewed desktop and
+  mobile screenshots. No browser errors, app API requests, or localStorage writes
+  occurred. Checks reused temporary ignored tooling; no test dependencies added.
+- Source and production artifact review found no secrets, local machine paths,
+  or development-only URLs. Output contains only HTML, CSS, JavaScript, and the
+  favicon; no source maps or development client. Demo labels remain explicit.
+- Ready to host as a static frontend preview. No Cloudflare build or deployment
+  was performed. Actual phones, other browser engines, and the hosted URL still
+  need a quick check after hosting. No push or merge was performed.
+
 ## December 21, 2026 — Frontend foundation
 
 ### Reference and scope

@@ -15,8 +15,9 @@ backend, multiplayer, game logic, saved game state, or hardware connection yet.
 
 ## Run locally
 
-Use Node.js 22.12+ (22 LTS or a newer supported LTS) and npm. The app uses
-React, TypeScript, Vite, and plain CSS with CSS variables.
+Use Node.js 22.23.4 (pinned in `frontend/.node-version`) and npm for consistent
+local and hosted builds. The app uses React, TypeScript, Vite, and plain CSS with
+CSS variables.
 
 From the repository root:
 
@@ -57,6 +58,33 @@ Try this quick walkthrough:
 3. Try blank fields, the Home/Host/Join links, browser Back/Forward, a refresh,
    keyboard navigation, and a narrow browser window. Form details reset when
    leaving a screen or refreshing.
+
+## Cloudflare Pages build settings
+
+When hosting this frontend, use these Pages settings:
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | React (Vite) |
+| Root directory | `frontend` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node version | `22.23.4`, from `frontend/.node-version` |
+
+The output directory is relative to the frontend root (`frontend/dist` in the
+repository). Pages installs dependencies before running the build; keep
+`package-lock.json` checked in. No application environment variables or secrets
+are needed. If a Pages `NODE_VERSION` override exists, remove it or match the
+version file.
+
+Navigation uses URL fragments (`/#host`, `/#join`), so refreshing these screens
+requests the same `index.html`; no routing configuration or server is needed.
+Publish only the generated `dist` directory, not the repository or Vite dev
+server. The hosted site remains a frontend preview with no multiplayer.
+
+These settings follow Cloudflare's [build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+and [Node version override](https://developers.cloudflare.com/pages/configuration/build-image/#override-default-versions)
+documentation. No push or deployment was performed during the audit.
 
 ## Repository structure
 
